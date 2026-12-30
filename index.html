@@ -95,6 +95,9 @@
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .num { font-variant-numeric: tabular-nums; }
+    code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; }
+    .spec .ua-note { margin-top: 0.6rem; color: #C9CFE3; }
+    .spec .ua-note b { color: #FFFFFF; font-weight: 700; }
 
     h1, h2, h3 { font-family: var(--font-display); color: var(--twilight); text-wrap: balance; }
     h1 { font-size: var(--text-h1); line-height: 1.0; letter-spacing: -0.025em; font-weight: 800; }
@@ -443,7 +446,7 @@
         <div class="section-head">
           <span class="eyebrow">Por que mais um navegador</span>
           <h2 id="porque-title">Trocar de navegador quase nunca é trocar de motor.</h2>
-          <p>Chrome, Edge, Brave, Opera, Vivaldi e Arc são interfaces diferentes sobre o mesmo motor, o Blink do Chromium. Quando um motor só decide como a web inteira funciona, todo mundo herda as mesmas escolhas.</p>
+          <p>Chrome, Edge, Brave, Opera e Vivaldi são interfaces diferentes sobre o mesmo motor, o Blink do Chromium. Quando um motor só decide como a web inteira funciona, todo mundo herda as mesmas escolhas.</p>
         </div>
         <ul class="engines">
           <li><span class="who">Chrome</span><span class="engine">motor Blink</span><span class="engine-tag">Chromium</span></li>
@@ -451,10 +454,9 @@
           <li><span class="who">Brave</span><span class="engine">motor Blink</span><span class="engine-tag">Chromium</span></li>
           <li><span class="who">Opera</span><span class="engine">motor Blink</span><span class="engine-tag">Chromium</span></li>
           <li><span class="who">Vivaldi</span><span class="engine">motor Blink</span><span class="engine-tag">Chromium</span></li>
-          <li><span class="who">Arc</span><span class="engine">motor Blink</span><span class="engine-tag">Chromium</span></li>
           <li class="us"><span class="who">timpim</span><span class="engine">motor Servo, escrito em Rust</span><span class="engine-tag">independente</span></li>
         </ul>
-        <p class="lede after-head">Firefox (Gecko) e Safari (WebKit) são os outros dois motores em uso. O timpim é o quarto caminho: um motor independente, de código aberto, que uma pessoa consegue compilar no próprio computador.</p>
+        <p class="lede after-head">Firefox (Gecko) e Safari (WebKit) são os outros dois motores em uso. O timpim é o quarto caminho: um navegador construído sobre um motor independente e de código aberto, cujo código se compila no próprio computador.</p>
       </div>
     </section>
 
@@ -475,22 +477,22 @@
           <div class="feature" data-od-id="feature-02">
             <span class="n">02 · Rede</span>
             <h3>Sua rede local não fica exposta.</h3>
-            <p>Uma página de fora não alcança a impressora, a câmera nem o roteador da sua rede. Só chega lá quem você digitar o endereço.</p>
+            <p>Uma página de fora não alcança a impressora, a câmera nem o roteador da sua rede: pedidos feitos por sites a endereços da rede local são recusados por padrão. Só chega lá um endereço que você abrir você mesmo.</p>
           </div>
           <div class="feature" data-od-id="feature-03">
             <span class="n">03 · Privacidade</span>
             <h3>Sem conta, sem anúncios, sem telemetria.</h3>
-            <p>Não pede login, não tem loja de anúncios nem programa de recompensas, e não há código de telemetria. O histórico fica no seu computador.</p>
+            <p>Não pede login, não tem loja de anúncios nem programa de recompensas, e não há módulo de telemetria no código. O histórico fica no seu computador.</p>
           </div>
           <div class="feature" data-od-id="feature-04">
             <span class="n">04 · Motor</span>
             <h3>Independente e escrito em Rust.</h3>
-            <p>Fora do Blink. São cerca de <span class="num">620 mil</span> linhas de Rust, sem contar dependências externas, numa linguagem que barra em tempo de compilação classes inteiras de bugs de memória.</p>
+            <p>Fora do Blink. São cerca de <span class="num">620 mil</span> linhas de Rust, sem contar dependências externas, numa linguagem que elimina em tempo de compilação os erros de memória mais comuns, como usar memória já liberada.</p>
           </div>
           <div class="feature" data-od-id="feature-05">
             <span class="n">05 · Licença</span>
-            <h3>Código aberto, MPL-2.0.</h3>
-            <p>Não há acordo de usuário nem serviço de nuvem por trás. Quem quiser auditar, compila e olha.</p>
+            <h3>Motor de código aberto.</h3>
+            <p>O Servo é MPL-2.0, e não há acordo de usuário nem serviço de nuvem por trás. O que o timpim acrescentou ainda não foi publicado: sai junto com o primeiro instalador.</p>
           </div>
         </div>
 
@@ -515,7 +517,7 @@
               <span class="bar bar-after" style="width: 22.2%"></span>
               <span class="bar-value num">200 MB</span>
             </div>
-            <p class="chart-note">Heap de uma aba com 150 mil elementos, antes e depois de ser descartada. Mesmo teste do número acima.</p>
+            <p class="chart-note">Heap de uma aba com 150 mil elementos, antes e depois de ser descartada. Uma execução, medida com a ferramenta <code>footprint</code> do macOS; o método está nas perguntas, abaixo.</p>
           </div>
         </div>
       </div>
@@ -529,7 +531,7 @@
         </div>
         <div class="table-scroll" role="region" aria-label="Comparativo entre navegadores" tabindex="0">
           <table>
-            <caption>Chrome, Edge, Opera, Vivaldi e Arc compartilham o motor; por isso eles aparecem aqui como um só.</caption>
+            <caption>Chrome, Edge, Opera e Vivaldi compartilham o motor; o Chrome e o Brave representam esse grupo na tabela.</caption>
             <colgroup><col /><col class="us" /><col /><col /><col /></colgroup>
             <thead>
               <tr>
@@ -544,11 +546,11 @@
               <tr><th scope="row">Motor</th><td class="us">Servo</td><td>Blink</td><td>Blink</td><td>Gecko</td></tr>
               <tr><th scope="row">Linguagem do motor</th><td class="us">Rust</td><td>C++</td><td>C++</td><td>C++ e Rust</td></tr>
               <tr><th scope="row">Quem mantém</th><td class="us">Projeto independente</td><td>Google</td><td>Brave Software</td><td>Mozilla</td></tr>
-              <tr><th scope="row">Anúncios dentro do navegador</th><td class="us">Não tem</td><td>Não tem</td><td>Opcional (Brave Ads)</td><td>Não tem</td></tr>
+              <tr><th scope="row">Anúncios dentro do navegador</th><td class="us">Não tem</td><td>Não tem</td><td>Opcional (Brave Ads)</td><td>Sugestões patrocinadas, desativáveis</td></tr>
               <tr><th scope="row">Conta para usar</th><td class="us">Não precisa</td><td>Não precisa</td><td>Não precisa</td><td>Não precisa</td></tr>
               <tr><th scope="row">Sincronização na nuvem</th><td class="us">Ainda não tem</td><td>Tem, com conta Google</td><td>Tem, sem conta</td><td>Tem, com conta Mozilla</td></tr>
               <tr><th scope="row">Extensões</th><td class="us">Ainda não rodam</td><td>Chrome Web Store</td><td>Chrome Web Store</td><td>Firefox Add-ons</td></tr>
-              <tr><th scope="row">Aba parada devolve memória</th><td class="us">Sim, após 1 minuto</td><td>Sim (Economia de memória)</td><td>Sim (Economia de memória)</td><td>Sim, sob pressão de memória</td></tr>
+              <tr><th scope="row">Aba parada devolve memória</th><td class="us">Sim, após 1 minuto</td><td>Sim (Economia de memória)</td><td>Sim (Economia de memória)</td><td>Sim, quando a memória está baixa</td></tr>
               <tr><th scope="row">Sistemas com versão pronta hoje</th><td class="us">macOS (Apple Silicon)</td><td>Windows, macOS, Linux, Android, iOS</td><td>Windows, macOS, Linux, Android, iOS</td><td>Windows, macOS, Linux, Android, iOS</td></tr>
             </tbody>
           </table>
@@ -600,7 +602,7 @@
             <li><span><b>JavaScript mais rápido.</b> Fechar a distância para o Chrome.</span></li>
             <li><span><b>CSS moderno e as APIs que faltam.</b> Os itens da lista ao lado.</span></li>
             <li><span><b>Extensões e sincronização.</b> Sem conta obrigatória.</span></li>
-            <li><span><b>Windows e Linux.</b> O motor já roda lá; falta empacotar.</span></li>
+            <li><span><b>Windows e Linux.</b> O motor já tem versões para esses sistemas; empacotar e testar o timpim neles é o que falta.</span></li>
           </ol>
         </div>
       </div>
@@ -636,9 +638,14 @@
             <dt>Versão</dt><dd>0.1.0</dd>
             <dt>Motor</dt><dd>Servo 0.9.0, commit c0b7e32</dd>
             <dt>Identificador</dt><dd>app.timpim.browser</dd>
+            <dt>Requer</dt><dd>macOS 13 ou mais novo, com chip Apple Silicon</dd>
             <dt>Perfil</dt><dd>Uma pasta própria, separada de qualquer outro navegador</dd>
             <div class="ua-row">
-              <div class="ua"><dt>User agent</dt><dd id="ua">Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:153.0) timpim/0.1.0 Firefox/153.0</dd></div>
+              <div class="ua">
+                <dt>User agent</dt>
+                <dd id="ua">Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:153.0) timpim/0.1.0 Firefox/153.0</dd>
+                <dd class="ua-note">Aparece <b>Firefox</b> porque os sites escolhem a página que servem pelo user agent; dizer que é da família do Firefox evita receber versões feitas só para o Chrome. O <b>timpim/0.1.0</b> é o que identifica o navegador de verdade.</dd>
+              </div>
               <button class="btn" type="button" id="copy-ua" data-copied="false">
                 <svg aria-hidden="true"><use href="#i-copy"/></svg><span id="copy-label">Copiar</span>
               </button>
@@ -654,14 +661,14 @@
         <div class="section-head">
           <span class="eyebrow">A linha timpim</span>
           <h2 id="linha-title">Dois produtos, o mesmo fantasminha.</h2>
-          <p>O timpim nasceu como assistente de IA. O navegador é o segundo da linha: as duas coisas que você mais abre por dia, feitas para trabalhar sem pedir os seus dados.</p>
+          <p>O timpim nasceu como assistente de IA. O navegador é o segundo da linha: um para perguntar, outro para navegar, feitos para trabalhar sem pedir os seus dados.</p>
         </div>
         <div class="line">
           <a href="https://aizzy.ai/" data-od-id="line-ai">
             <svg viewBox="80 74 530 524" aria-hidden="true"><use href="#mascot"/></svg>
             <span>
               <b>timpim ai</b>
-              <span class="tagline">O assistente que busca a resposta nos grandes modelos de IA e traz direto para o seu aparelho, sem revelar quem você é.</span>
+              <span class="tagline">O assistente de IA da linha: ele busca a resposta nos grandes modelos e traz para o seu aparelho.</span>
               <span class="here">Visitar aizzy.ai</span>
             </span>
           </a>
@@ -686,11 +693,19 @@
         <div class="faq">
           <details>
             <summary>Já dá para usar como navegador principal?</summary>
-            <div class="answer"><p>Para a maioria das pessoas, ainda não. Falta o que está na lista “Ainda não”: velocidade de JavaScript, extensões e sincronização pesam no dia a dia. Hoje ele serve como segundo navegador, para acompanhar de perto um motor que não é o de sempre.</p></div>
+            <div class="answer"><p>Para a maioria das pessoas, ainda não. Falta o que está na lista “Ainda não”: velocidade de JavaScript, extensões e sincronização pesam no dia a dia. E há sites que o autor ainda não testou, como bancos, Google Docs, WhatsApp Web e serviços com vídeo protegido por DRM. Hoje ele serve como segundo navegador, para acompanhar de perto um motor que não é o de sempre.</p></div>
           </details>
           <details>
             <summary>É 100% Rust?</summary>
             <div class="answer"><p>Não. O motor é escrito em Rust. O JavaScript roda no SpiderMonkey, que é C++, e a mídia no GStreamer, que é C. Dizer “100% Rust” seria bonito e falso.</p></div>
+          </details>
+          <details>
+            <summary>Como a memória foi medida?</summary>
+            <div class="answer"><p>Com a ferramenta <code>footprint</code> do macOS, olhando o heap do processo do navegador (a parte gerida pelo alocador) numa página de teste com 150 mil elementos. A aba ficou um minuto parada, foi descartada, e três segundos depois a memória foi medida de novo: 901 MB antes, 200 MB depois. Foi uma execução só, em um MacBook Pro M3 Max, em 30 de dezembro de 2026. Não é média, nem benchmark de laboratório: é o número que saiu.</p></div>
+          </details>
+          <details>
+            <summary>Como sei que não tem telemetria?</summary>
+            <div class="answer"><p>Procuramos módulos de telemetria e endereços de coleta no código-fonte e não há nenhum: os únicos endereços são de documentação e a página inicial do navegador. É uma conferida de quem escreveu o código, não uma auditoria independente.</p></div>
           </details>
           <details>
             <summary>Quanto de memória uma aba usa?</summary>
@@ -706,7 +721,7 @@
           </details>
           <details>
             <summary>É gratuito? É de código aberto?</summary>
-            <div class="answer"><p>Sim e sim. O motor é licenciado sob a MPL-2.0, uma licença de código aberto: qualquer pessoa pode usar, estudar, modificar e redistribuir.</p></div>
+            <div class="answer"><p>É gratuito. O motor, o Servo, é código aberto sob a MPL-2.0: qualquer pessoa pode usar, estudar, modificar e redistribuir. O que o timpim acrescentou ainda não está publicado; o plano é abrir junto com o primeiro instalador.</p></div>
           </details>
           <details>
             <summary>Tem relação com a Mozilla ou com o Servo Project?</summary>
@@ -721,7 +736,7 @@
         <svg class="mascot" viewBox="80 74 530 524" aria-hidden="true"><use href="#mascot-neg"/></svg>
         <div>
           <h2 id="closing-title">Ainda não há instalador público.</h2>
-          <p>Quando houver, ele aparece nesta página e no GitHub. Até lá, o que existe é o navegador rodando, o estado dele escrito sem enfeite e o caminho até a versão que você vai querer deixar na barra de tarefas.</p>
+          <p>Quando houver, ele aparece nesta página e no GitHub. Até lá, o que existe é o navegador rodando, o estado dele escrito sem enfeite e o caminho até a versão que você vai querer deixar no Dock.</p>
           <div class="actions">
             <a class="btn btn-inverse" href="https://github.com/enriquesouza/timpim">Acompanhar no GitHub <svg aria-hidden="true"><use href="#i-external"/></svg></a>
             <a class="btn btn-outline-light" href="https://aizzy.ai/">Conhecer o timpim ai</a>
