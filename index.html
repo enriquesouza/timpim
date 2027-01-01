@@ -4,7 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>timpim — um navegador que não é Chromium</title>
-  <meta name="description" content="O timpim é um navegador construído sobre o Servo, um motor independente escrito em Rust. Feito para gastar pouca memória, devolver o que não usa e não pedir nada em troca." />
+  <meta name="description" content="O timpim é um navegador independente construído sobre o Servo, um motor em Rust. Feito para gastar pouca memória, devolver o que não usa e não pedir nada em troca." />
+  <link rel="alternate" hreflang="pt-BR" href="https://enriquesouza.github.io/timpim/?lang=pt" />
+  <link rel="alternate" hreflang="en" href="https://enriquesouza.github.io/timpim/?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://enriquesouza.github.io/timpim/" />
   <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#FAF8F0" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2ODUgNjg1IiBmaWxsPSJub25lIj4KICA8IS0tIHRpbXBpbSBicmFuZCBtYXJrLCBzaGFyZWQgYnkgZXZlcnkgcHJvZHVjdCBvZiB0aGUgdGltcGltIGxpbmUgKHRpbXBpbSBBSSwgdGltcGltIGJyb3dzZXIpLgogICAgICAgU2FtZSBhcnR3b3JrIGFzIHRoZSBmYXZpY29uIG9mIHRoZSB0aW1waW0gQUkgYXBwLiAtLT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idGltcGltLWZpbGwiIHgxPSIyMTAiIHkxPSIxMTAiIHgyPSI0MzAiIHkyPSI1NzUiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ijc4JSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNFRUYxRkEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2ODUiIGhlaWdodD0iNjg1IiByeD0iMTc2IiBmaWxsPSIjRkFGOEYwIiBzdHJva2U9IiNFMkU3RjUiIHN0cm9rZS13aWR0aD0iMTgiLz4KICA8cGF0aCBkPSJNMzIyIDEwOCBDNDE2IDEwOCA0NjggMTgyIDQ2NiAyOTIgQzQ2NiAzMjIgNDY0IDM0NCA0NjIgMzYyIEM0OTAgMzQ0IDUxNiAzMjIgNTM2IDMzNCBDNTU0IDM0NiA1NDAgMzg4IDUwNCA0MTQgQzQ4NCA0MjkgNDYyIDQzNiA0NDggNDM0IEM0NDQgNDYyIDQzOCA0ODYgNDMwIDUwNCBDNDEyIDUzOCAzODAgNTQ2IDM1MCA1MjYgQzMzNCA1MTUgMzIyIDUyMiAzMDIgNTQwIEMyNzYgNTY0IDIzNiA1NjIgMjEyIDUzNiBDMTk4IDUyMiAxODQgNTIwIDE2MiA1MjYgQzEzMiA1MzQgMTE0IDUxMCAxMzAgNDg0IEMxNTYgNDQyIDE3NCAzNzggMTg0IDI4NiBDMTk2IDE3NiAyNDIgMTA4IDMyMiAxMDggWiIgZmlsbD0idXJsKCN0aW1waW0tZmlsbCkiIHN0cm9rZT0iIzk0QTNEOCIgc3Ryb2tlLXdpZHRoPSIyNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTIyNiAzODIgQzIzOCA0MTYgMjc2IDQyNiAyOTYgNDA0IiBzdHJva2U9IiM5NEEzRDgiIHN0cm9rZS13aWR0aD0iMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgogIDxlbGxpcHNlIGN4PSIyODgiIGN5PSIyNzYiIHJ4PSIyMiIgcnk9IjMzIiBmaWxsPSIjMjczMTQ1Ii8+CiAgPGVsbGlwc2UgY3g9IjM4NCIgY3k9IjI3NiIgcng9IjIyIiByeT0iMzMiIGZpbGw9IiMyNzMxNDUiLz4KICA8cGF0aCBkPSJNMzEyIDMxOCBDMzE0IDM1MiAzNTggMzUyIDM2MCAzMTggUTMzNiAzMjIgMzEyIDMxOCBaIiBmaWxsPSIjMjczMTQ1Ii8+CiAgPHBhdGggZD0iTTU0MCAxNjIgQzU0NCAxOTYgNTU0IDIwNiA1ODggMjEwIEM1NTQgMjE0IDU0NCAyMjQgNTQwIDI1OCBDNTM2IDIyNCA1MjYgMjE0IDQ5MiAyMTAgQzUyNiAyMDYgNTM2IDE5NiA1NDAgMTYyIFoiIGZpbGw9IiNGNEJFNTIiLz4KPC9zdmc+Cg==" />
@@ -145,6 +148,11 @@
       transition: color var(--motion-fast) ease, background var(--motion-fast) ease;
     }
     .site-nav a:hover { color: var(--twilight); background: var(--accent-soft); }
+    .lang-switch { display: inline-flex; align-items: center; gap: 2px; margin-left: 0.45rem; padding: 2px; border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--surface); }
+    .lang-btn { border: 0; background: transparent; color: var(--muted); font: 700 0.72rem/1 var(--font-body); letter-spacing: 0.04em; padding: 0.42rem 0.62rem; border-radius: var(--radius-pill); cursor: pointer; }
+    .lang-btn:hover { color: var(--twilight); }
+    .lang-btn[aria-pressed="true"] { background: var(--accent); color: #FFFFFF; }
+    .lang-btn:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
 
     /* ─── Hero ─── */
     .hero { padding: clamp(3.5rem, 8vw, 6.5rem) 0 var(--space-section); }
@@ -417,6 +425,10 @@
         <a href="#comparativo">Comparativo</a>
         <a href="#estado">Estado atual</a>
         <a href="#perguntas">Perguntas</a>
+        <span class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn" data-lang="pt" aria-pressed="true" lang="pt-BR">PT</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        </span>
       </nav>
     </div>
   </header>
@@ -426,7 +438,7 @@
       <div class="wrap">
         <div>
           <svg class="hero-mascot" viewBox="80 74 530 524" role="img" aria-label="O mascote do timpim: um fantasminha branco de contorno lavanda, acenando, com uma faísca dourada"><use href="#mascot"/></svg>
-          <span class="eyebrow">timpim · navegador · versão 0.1</span>
+          <span class="eyebrow">timpim · navegador · versão 0.2</span>
           <h1 id="hero-title">Um navegador<br />que não é <em>Chromium.</em></h1>
           <p class="lede">O timpim é construído sobre o Servo, um motor independente escrito em Rust. Ele foi feito para gastar pouca memória, devolver o que não está usando e não pedir nada em troca: nem conta, nem anúncios, nem telemetria.</p>
           <div class="hero-actions">
@@ -472,7 +484,7 @@
             <span class="n">01 · Memória</span>
             <h3>A memória volta para o sistema quando a aba para.</h3>
             <p>Um minuto sem tocar, sem som e sem carregar, e a aba é descartada: a página sai da memória e o sistema fica com esse espaço de volta. Quando você volta, ela recarrega na mesma página em que estava.</p>
-            <p class="measured"><span class="num">901 MB → 200 MB</span> de heap depois do descarte<small>teste interno de 30/12/2026, em um MacBook Pro M3 Max</small></p>
+            <p class="measured"><span class="num">901 MB → 200 MB</span> de heap depois do descarte<small>teste interno de 30/12/2026, em um MacBook Pro M3 Max; em 01/01/2027, o repouso depois de cinco páginas caiu de 1,88 GB para 821 MB</small></p>
           </div>
           <div class="feature" data-od-id="feature-02">
             <span class="n">02 · Rede</span>
@@ -492,7 +504,7 @@
           <div class="feature" data-od-id="feature-05">
             <span class="n">05 · Licença</span>
             <h3>Motor de código aberto.</h3>
-            <p>O Servo é MPL-2.0, e não há acordo de usuário nem serviço de nuvem por trás. O que o timpim acrescentou ainda não foi publicado: sai junto com o primeiro instalador.</p>
+            <p>O Servo é MPL-2.0, e não há acordo de usuário nem serviço de nuvem por trás. O código do fork está publicado em github.com/enriquesouza/timpim-browser; o instalador ainda não é público.</p>
           </div>
         </div>
 
@@ -563,18 +575,19 @@
         <div class="section-head">
           <span class="eyebrow">Estado atual</span>
           <h2 id="estado-title">O que já funciona, e o que ainda não.</h2>
-          <p>Versão 0.1: um navegador de verdade, ainda longe de substituir o principal. Cada item abaixo foi testado no Mac do autor em 30 de dezembro de 2026.</p>
+          <p>Versão 0.2: um navegador de verdade, ainda longe de substituir o principal. Cada item abaixo foi testado no Mac do autor em 1º de janeiro de 2027.</p>
         </div>
         <div class="status-grid">
           <div class="status ok" data-od-id="status-ok">
             <h3><svg aria-hidden="true"><use href="#i-check"/></svg>Já funciona</h3>
             <ul>
               <li>Navegar, usar abas, formulários e menus suspensos</li>
-              <li>YouTube com som, X/Twitter, vídeo e áudio</li>
-              <li>WebGL e Canvas 2D</li>
-              <li>IndexedDB, o armazenamento dos apps offline</li>
+              <li>YouTube com som e busca, X/Twitter, vídeo e áudio</li>
+              <li>WebGL, mapas (MapLibre) e Canvas 2D</li>
+              <li>IndexedDB, WebStorage e cofre de senhas em redb (Rust)</li>
               <li>Web Audio</li>
               <li>Abas descartadas, com a memória devolvida ao sistema</li>
+              <li>CSS moderno: :has(), text-wrap, line-clamp, aspect-ratio e backdrop-filter</li>
             </ul>
             <p class="note">Recém-chegado, em teste manual: geolocalização pelo CoreLocation do macOS.</p>
           </div>
@@ -584,8 +597,8 @@
               <li>JavaScript tão rápido quanto o do Chrome: hoje é a maior distância</li>
               <li>Extensões (as do Chrome não rodam)</li>
               <li>Sincronizar senhas, histórico e abas entre dispositivos</li>
-              <li>Partes do CSS moderno: múltiplas colunas, consultas de contêiner, mask-image, contadores</li>
-              <li>APIs recentes: Popover, Web Animations completo, visualViewport</li>
+              <li>Partes do CSS moderno: consultas de contêiner, mask-image, scroll-snap, content-visibility, color-mix e múltiplas colunas</li>
+              <li>APIs recentes: WebGPU, WebCodecs, visualViewport</li>
               <li>Versões para Windows e Linux, e instalador assinado para Mac</li>
             </ul>
           </div>
@@ -618,33 +631,33 @@
         <div class="layers">
           <div class="layer is-rust">
             <span class="lang">Rust</span>
-            <span class="what"><b>O motor</b>Layout, CSS, HTML, rede, composição na GPU, armazenamento e a interface do navegador.</span>
+            <span class="what"><b>O motor e a maior parte da mídia</b>Layout, CSS, HTML, rede, composição na GPU, interface, armazenamento em redb e o caminho Rust de mídia: demux MP4, Symphonia, cpal, VideoToolbox e AVFoundation.</span>
             <span class="share">a maior parte</span>
           </div>
           <div class="layer">
             <span class="lang">C++</span>
-            <span class="what"><b>JavaScript</b>O SpiderMonkey, o mesmo motor de JavaScript do Firefox.</span>
+            <span class="what"><b>JavaScript</b>O SpiderMonkey, o mesmo motor de JavaScript do Firefox, com o ICU.</span>
             <span class="share">um componente</span>
           </div>
           <div class="layer">
             <span class="lang">C</span>
-            <span class="what"><b>Áudio e vídeo</b>O GStreamer, que decodifica e toca mídia usando a aceleração de hardware do Mac.</span>
-            <span class="share">um componente</span>
+            <span class="what"><b>O que ainda falta migrar</b>O GStreamer para formatos sem caminho em Rust (VP9, Opus, WebM, MSE), o TLS (aws-lc), o SQLite só para ler dados antigos e o jemalloc.</span>
+            <span class="share">o resto</span>
           </div>
         </div>
         <div class="spec" data-od-id="spec">
           <span class="eyebrow">Ficha técnica</span>
           <dl>
-            <dt>Versão</dt><dd>0.1.0</dd>
-            <dt>Motor</dt><dd>Servo 0.9.0, commit c0b7e32</dd>
+            <dt>Versão</dt><dd>0.2.0</dd>
+            <dt>Motor</dt><dd>Servo 0.9.0, build 5dd68b72f76</dd>
             <dt>Identificador</dt><dd>app.timpim.browser</dd>
             <dt>Requer</dt><dd>macOS 13 ou mais novo, com chip Apple Silicon</dd>
             <dt>Perfil</dt><dd>Uma pasta própria, separada de qualquer outro navegador</dd>
             <div class="ua-row">
               <div class="ua">
                 <dt>User agent</dt>
-                <dd id="ua">Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:153.0) timpim/0.1.0 Firefox/153.0</dd>
-                <dd class="ua-note">Aparece <b>Firefox</b> porque os sites escolhem a página que servem pelo user agent; dizer que é da família do Firefox evita receber versões feitas só para o Chrome. O <b>timpim/0.1.0</b> é o que identifica o navegador de verdade.</dd>
+                <dd id="ua">Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:153.0) timpim/0.2.0 Firefox/153.0</dd>
+                <dd class="ua-note">Aparece <b>Firefox</b> porque os sites escolhem a página que servem pelo user agent; dizer que é da família do Firefox evita receber versões feitas só para o Chrome. O <b>timpim/0.2.0</b> é o que identifica o navegador de verdade.</dd>
               </div>
               <button class="btn" type="button" id="copy-ua" data-copied="false">
                 <svg aria-hidden="true"><use href="#i-copy"/></svg><span id="copy-label">Copiar</span>
@@ -697,11 +710,11 @@
           </details>
           <details>
             <summary>É 100% Rust?</summary>
-            <div class="answer"><p>Não. O motor é escrito em Rust. O JavaScript roda no SpiderMonkey, que é C++, e a mídia no GStreamer, que é C. Dizer “100% Rust” seria bonito e falso.</p></div>
+            <div class="answer"><p>Não. O motor, o armazenamento (redb no lugar do SQLite) e boa parte da mídia já são Rust. O JavaScript roda no SpiderMonkey (C++), o GStreamer (C) ainda cobre formatos sem caminho em Rust (VP9, Opus, WebM), e sobra C/C++ no TLS (aws-lc), no ANGLE, no jemalloc e na sanitização de fontes (OTS). Dizer “100% Rust” seria bonito e falso.</p></div>
           </details>
           <details>
             <summary>Como a memória foi medida?</summary>
-            <div class="answer"><p>Com a ferramenta <code>footprint</code> do macOS, olhando o heap do processo do navegador (a parte gerida pelo alocador) numa página de teste com 150 mil elementos. A aba ficou um minuto parada, foi descartada, e três segundos depois a memória foi medida de novo: 901 MB antes, 200 MB depois. Foi uma execução só, em um MacBook Pro M3 Max, em 30 de dezembro de 2026. Não é média, nem benchmark de laboratório: é o número que saiu.</p></div>
+            <div class="answer"><p>Com a ferramenta <code>footprint</code> do macOS, olhando o heap do processo do navegador (a parte gerida pelo alocador) numa página de teste com 150 mil elementos. A aba ficou um minuto parada, foi descartada, e três segundos depois a memória foi medida de novo: 901 MB antes, 200 MB depois. Foi uma execução só, em um MacBook Pro M3 Max, em 30 de dezembro de 2026. Em 1º de janeiro de 2027, medimos de novo: depois de cinco páginas pesadas e voltar ao branco, o processo ficou em 821 MB contra 1,88 GB antes dos ajustes. Não é média, nem benchmark de laboratório: é o número que saiu.</p></div>
           </details>
           <details>
             <summary>Como sei que não tem telemetria?</summary>
@@ -721,7 +734,7 @@
           </details>
           <details>
             <summary>É gratuito? É de código aberto?</summary>
-            <div class="answer"><p>É gratuito. O motor, o Servo, é código aberto sob a MPL-2.0: qualquer pessoa pode usar, estudar, modificar e redistribuir. O que o timpim acrescentou ainda não está publicado; o plano é abrir junto com o primeiro instalador.</p></div>
+            <div class="answer"><p>É gratuito. O motor, o Servo, é código aberto sob a MPL-2.0: qualquer pessoa pode usar, estudar, modificar e redistribuir. O código do timpim também está publicado, em github.com/enriquesouza/timpim-browser; o instalador ainda não é público.</p></div>
           </details>
           <details>
             <summary>Tem relação com a Mozilla ou com o Servo Project?</summary>
@@ -736,9 +749,9 @@
         <svg class="mascot" viewBox="80 74 530 524" aria-hidden="true"><use href="#mascot-neg"/></svg>
         <div>
           <h2 id="closing-title">Ainda não há instalador público.</h2>
-          <p>Quando houver, ele aparece nesta página e no GitHub. Até lá, o que existe é o navegador rodando, o estado dele escrito sem enfeite e o caminho até a versão que você vai querer deixar no Dock.</p>
+          <p>Quando houver, ele aparece nesta página e no GitHub. Até lá, o que existe é o navegador rodando, o estado dele escrito sem enfeite e o código aberto no GitHub.</p>
           <div class="actions">
-            <a class="btn btn-inverse" href="https://github.com/enriquesouza/timpim">Acompanhar no GitHub <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+            <a class="btn btn-inverse" href="https://github.com/enriquesouza/timpim-browser">Acompanhar no GitHub <svg aria-hidden="true"><use href="#i-external"/></svg></a>
             <a class="btn btn-outline-light" href="https://aizzy.ai/">Conhecer o timpim ai</a>
           </div>
         </div>
@@ -750,15 +763,17 @@
     <div class="wrap">
       <p>timpim é um projeto independente, sem afiliação com a Mozilla nem com o Servo Project. O motor Servo é licenciado sob a MPL-2.0. As fontes Bricolage Grotesque e Nunito são distribuídas sob a SIL Open Font License 1.1.</p>
       <ul>
-        <li><a href="https://github.com/enriquesouza/timpim">GitHub</a></li>
+        <li><a href="https://github.com/enriquesouza/timpim-browser">GitHub</a></li>
         <li><a href="https://aizzy.ai/">timpim ai</a></li>
         <li><a href="https://servo.org/">Servo Project</a></li>
       </ul>
     </div>
   </footer>
 
+  <script src="i18n.js"></script>
   <script>
     (function () {
+      var t = window.timpimT || function (s) { return s; };
       var button = document.getElementById('copy-ua');
       var label = document.getElementById('copy-label');
       var state = document.getElementById('copy-state');
@@ -768,14 +783,14 @@
 
       function settle(ok) {
         button.dataset.copied = ok ? 'true' : 'false';
-        label.textContent = ok ? 'Copiado' : 'Copie à mão';
+        label.textContent = ok ? t('Copiado') : t('Copie à mão');
         state.textContent = ok
-          ? 'User agent copiado para a área de transferência.'
-          : 'Não foi possível copiar sozinho. O texto do user agent está selecionado: use Copiar.';
+          ? t('User agent copiado para a área de transferência.')
+          : t('Não foi possível copiar sozinho. O texto do user agent está selecionado: use Copiar.');
         if (timer) { window.clearTimeout(timer); }
         timer = window.setTimeout(function () {
           button.dataset.copied = 'false';
-          label.textContent = 'Copiar';
+          label.textContent = t('Copiar');
         }, 2400);
       }
 
